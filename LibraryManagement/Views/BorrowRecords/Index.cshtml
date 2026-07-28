@@ -1,0 +1,98 @@
+@model IEnumerable<LibraryManagement.Models.BorrowRecord>
+
+@{
+    ViewData["Title"] = "Borrow History";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+        <h2 class="text-primary">Borrow History</h2>
+
+        <a asp-controller="Books"
+           asp-action="Index"
+           class="btn btn-secondary">
+            Back to Books
+        </a>
+    </div>
+
+    <table class="table table-bordered table-hover shadow">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Book</th>
+                <th>Borrower</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Borrow Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+@foreach (var item in Model)
+{
+            <tr>
+
+                <td>@item.Book?.Title</td>
+
+                <td>@item.BorrowerName</td>
+
+                <td>@item.BorrowerEmail</td>
+
+                <td>@item.Phone</td>
+
+                <td>@item.BorrowDate.ToString("dd-MMM-yyyy")</td>
+
+                <td>
+                    @if (item.ReturnDate != null)
+                    {
+                        @item.ReturnDate?.ToString("dd-MMM-yyyy")
+                    }
+                    else
+                    {
+                        <span class="text-danger">Not Returned</span>
+                    }
+                </td>
+
+                <td>
+                    @if (item.ReturnDate == null)
+                    {
+                        <span class="badge bg-warning text-dark">
+                            Borrowed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">
+                            Returned
+                        </span>
+                    }
+                </td>
+
+                <td>
+                    @if (item.ReturnDate == null)
+                    {
+                        <a asp-action="Return"
+                           asp-route-id="@item.BorrowRecordId"
+                           class="btn btn-success btn-sm">
+                            Return
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Completed</span>
+                    }
+                </td>
+
+            </tr>
+}
+
+        </tbody>
+
+    </table>
+
+</div>

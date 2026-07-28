@@ -1,0 +1,156 @@
+@model LibraryManagement.ViewModels.BookListViewModel
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary">Library Books</h2>
+
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Add New Book
+        </a>
+    </div>
+
+    <!-- Search -->
+    <div class="d-flex justify-content-end mb-3">
+        <form asp-action="Index" method="get" class="d-flex gap-2">
+
+            <input type="text"
+                   name="searchQuery"
+                   value="@Model.SearchQuery"
+                   class="form-control"
+                   placeholder="Search by Title, Author or ISBN"
+                   style="width:300px;" />
+
+            <button type="submit" class="btn btn-outline-primary">
+                Search
+            </button>
+
+            @if (!string.IsNullOrWhiteSpace(Model.SearchQuery))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    Clear
+                </a>
+            }
+
+        </form>
+    </div>
+
+    <table class="table table-bordered table-hover table-striped shadow">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Published Date</th>
+                <th>Availability</th>
+                <th width="250">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @if (Model.Books.Any())
+            {
+                @foreach (var item in Model.Books)
+                {
+                    <tr>
+
+                        <td>@item.Title</td>
+
+                        <td>@item.Author</td>
+
+                        <td>@item.ISBN</td>
+
+                        <td>@item.PublishedDate.ToString("dd-MMM-yyyy")</td>
+
+                        <td>
+
+                            @if (item.IsAvailable)
+                            {
+                                <span class="badge bg-success">Available</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Borrowed</span>
+                            }
+
+                        </td>
+
+                        <td>
+
+                            @if (item.IsAvailable)
+                            {
+                                <a asp-action="Borrow"
+                                   asp-route-id="@item.BookId"
+                                   class="btn btn-primary btn-sm">
+                                    Borrow
+                                </a>
+                            }
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.BookId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.BookId"
+                               class="btn btn-info btn-sm text-white">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.BookId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-danger">
+                        No books found.
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+    <!-- Pagination -->
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav>
+            <ul class="pagination justify-content-center">
+
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-searchQuery="@Model.SearchQuery">
+                            @i
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    }
+
+</div>

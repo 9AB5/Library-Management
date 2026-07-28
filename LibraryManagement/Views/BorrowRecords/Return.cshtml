@@ -1,0 +1,71 @@
+@model LibraryManagement.ViewModels.ReturnViewModel
+
+@{
+    ViewData["Title"] = "Return Book";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0">Return Book</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="mb-3">
+                Are you sure you want to return this book?
+            </h5>
+
+            <hr />
+
+            <dl class="row">
+
+                <dt class="col-sm-3">
+                    Book
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.BookTitle
+                </dd>
+
+                <dt class="col-sm-3">
+                    Borrower
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.BorrowerName
+                </dd>
+
+                <dt class="col-sm-3">
+                    Borrow Date
+                </dt>
+
+                <dd class="col-sm-9">
+                    @Model.BorrowDate?.ToString("dd-MMM-yyyy HH:mm")
+                </dd>
+
+            </dl>
+
+            <form asp-action="Return" method="post">
+
+                <input asp-for="BorrowRecordId" type="hidden" />
+
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i>
+                    Confirm Return
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i>
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

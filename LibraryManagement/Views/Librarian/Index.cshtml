@@ -1,0 +1,142 @@
+@model LibraryManagement.ViewModels.LibrarianIndexViewModel
+
+@{
+    ViewData["Title"] = "Librarians";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <a asp-action="Create" class="btn btn-primary">
+        Add Librarian
+    </a>
+
+    <form method="get" asp-action="Index" class="d-flex gap-2">
+
+        <input type="text"
+               name="searchTerm"
+               value="@Model.SearchTerm"
+               class="form-control"
+               placeholder="Search by name..."
+               style="width:250px;" />
+
+        <button class="btn btn-secondary">
+            Search
+        </button>
+
+        @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+        {
+            <a asp-action="Index"
+               class="btn btn-outline-danger">
+                Clear
+            </a>
+        }
+
+    </form>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (Model.Librarians.Any())
+        {
+            @foreach (var item in Model.Librarians)
+            {
+                <tr>
+
+                    <td>@item.LibrarianId</td>
+                    <td>@item.Name</td>
+                    <td>@item.Age</td>
+                    <td>@item.Phone</td>
+
+                    <td>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@item.LibrarianId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.LibrarianId"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">
+                    No librarians found.
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-searchTerm="@Model.SearchTerm"
+                   asp-route-page="@(Model.CurrentPage - 1)">
+                    Previous
+                </a>
+
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-searchTerm="@Model.SearchTerm"
+                       asp-route-page="@i">
+                        @i
+                    </a>
+
+                </li>
+            }
+
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-searchTerm="@Model.SearchTerm"
+                   asp-route-page="@(Model.CurrentPage + 1)">
+                    Next
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+}

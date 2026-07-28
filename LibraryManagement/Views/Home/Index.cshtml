@@ -1,0 +1,509 @@
+@model LibraryManagement.Models.DashboardModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center text-center"
+     style="min-height:90vh;">
+
+            <div class="col-lg-8 text-white mx-auto">
+
+                <h5 class="text-info mb-3 fw-bold">
+    Welcome to
+</h5>
+
+<h1 class="display-1 fw-bold mb-4">
+    Library Management
+</h1>
+
+<h1 class="display-1 fw-bold">
+    System
+</h1>
+
+<p class="lead mt-4 mx-auto" style="max-width:750px;">
+    A complete solution to manage books, students, librarians and borrowing
+    records efficiently.
+</p>
+
+                <div class="mt-5 d-flex justify-content-center gap-3">
+    <a asp-controller="Login"
+       asp-action="Index"
+       class="btn btn-primary btn-lg px-5">
+        Login
+    </a>
+
+    <a asp-controller="Books"
+       asp-action="Index"
+       class="btn btn-outline-light btn-lg px-5">
+        View Books
+    </a>
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ================= FEATURES SECTION ================= -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">Our Features</h2>
+
+            <p class="text-muted">
+                Everything you need to efficiently manage your library.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card feature-card h-100 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-book-half feature-icon text-primary"></i>
+
+                        <h4 class="mt-3">Books</h4>
+
+                        <p class="text-muted">
+                            Add, update, search and organize your library books with ease.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card feature-card h-100 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-mortarboard feature-icon text-success"></i>
+
+                        <h4 class="mt-3">Students</h4>
+
+                        <p class="text-muted">
+                            Maintain student information and borrowing history.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card feature-card h-100 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-person-badge feature-icon text-warning"></i>
+
+                        <h4 class="mt-3">Librarians</h4>
+
+                        <p class="text-muted">
+                            Manage librarian details and system access.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card feature-card h-100 shadow-sm">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-arrow-left-right feature-icon text-danger"></i>
+
+                        <h4 class="mt-3">Borrow & Return</h4>
+
+                        <p class="text-muted">
+                            Track issued books and maintain complete borrow records.
+                        </p>
+
+                    </div>
+
+                    <div class="col-md-3">
+
+    <div class="card stat-card text-center">
+
+        <div class="card-body">
+
+            <i class="bi bi-newspaper text-info stat-icon"></i>
+
+            <h2 class="mt-3">@Model.TotalMagazines</h2>
+
+            <p>Magazines</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= LIBRARY OVERVIEW ================= -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Library Overview
+            </h2>
+
+            <p class="text-muted">
+                Real-time statistics of your library.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3">
+
+                <div class="card stat-card text-center">
+
+                    <div class="card-body">
+
+                        <i class="bi bi-book text-primary stat-icon"></i>
+
+                        <h2 class="mt-3">@Model.TotalBooks</h2>
+
+                        <p>Total Books</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card stat-card text-center">
+
+                    <div class="card-body">
+
+                        <i class="bi bi-mortarboard text-success stat-icon"></i>
+
+                        <h2 class="mt-3">@Model.TotalStudents</h2>
+
+                        <p>Total Students</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card stat-card text-center">
+
+                    <div class="card-body">
+
+                        <i class="bi bi-person-badge text-warning stat-icon"></i>
+
+                        <h2 class="mt-3">@Model.TotalLibrarians</h2>
+
+                        <p>Total Librarians</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="card stat-card text-center">
+
+                    <div class="card-body">
+
+                        <i class="bi bi-arrow-left-right text-danger stat-icon"></i>
+
+                        <h2 class="mt-3">@Model.TotalBorrowRecords</h2>
+
+                        <p>Borrow Records</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="py-5 bg-light">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Why Choose Our Library?
+            </h2>
+
+            <p class="text-muted">
+                Smart, Secure and Easy-to-Use Library Management Platform.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="choose-card text-center">
+
+                    <i class="bi bi-lightning-charge-fill text-warning"></i>
+
+                    <h4 class="mt-3">Fast</h4>
+
+                    <p>
+                        Perform book searches, issue and return operations in seconds.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="choose-card text-center">
+
+                    <i class="bi bi-shield-lock-fill text-primary"></i>
+
+                    <h4 class="mt-3">Secure</h4>
+
+                    <p>
+                        Protect librarian and student data with a secure management system.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="choose-card text-center">
+
+                    <i class="bi bi-phone-fill text-success"></i>
+
+                    <h4 class="mt-3">Responsive</h4>
+
+                    <p>
+                        Works smoothly on desktops, tablets and mobile devices.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="choose-card text-center">
+
+                    <i class="bi bi-cloud-check-fill text-info"></i>
+
+                    <h4 class="mt-3">Reliable</h4>
+
+                    <p>
+                        Keep all library records organized and accessible anytime.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.hero{
+
+    position:relative;
+
+    min-height:90vh;
+
+    background-image:url("/images/library.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+}
+
+.overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(10,20,50,.72);
+
+}
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+.hero h1{
+
+    font-size:4.5rem;
+
+    font-weight:800;
+
+}
+
+.hero p{
+
+    max-width:650px;
+
+    line-height:1.8;
+
+}
+
+.btn{
+
+    border-radius:10px;
+
+    padding:14px 34px;
+
+}
+
+.feature-card{
+
+    border:none;
+
+    border-radius:20px;
+
+    transition:all .35s ease;
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.15)!important;
+
+}
+
+.feature-icon{
+
+    font-size:55px;
+
+}
+
+.stat-card{
+
+    border:none;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.stat-icon{
+
+    font-size:55px;
+
+}
+
+.choose-card{
+
+    background:#fff;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    transition:.35s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    height:100%;
+
+}
+
+.choose-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 18px 40px rgba(13,110,253,.18);
+
+}
+
+.choose-card i{
+
+    font-size:60px;
+
+}
+
+.choose-card p{
+
+    color:#6c757d;
+
+}
+
+</style>
